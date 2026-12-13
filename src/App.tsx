@@ -68,6 +68,7 @@ import ShowcaseSection from './components/ShowcaseSection';
 import DecisionWheelModal from './components/DecisionWheelModal';
 import InstantShowFlixLoadingScreen from './components/InstantShowFlixLoadingScreen';
 import NetflixHoverPortal from './components/NetflixHoverPortal';
+import CookieConsentBanner from './components/CookieConsentBanner';
 import {
   checkAndTrigger24hNotifications,
   parseReleaseDateToTimestamp,
@@ -233,7 +234,16 @@ export default function App() {
   }, []);
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [showInitialLoadingScreen, setShowInitialLoadingScreen] = useState(true);
+  const [showInitialLoadingScreen, setShowInitialLoadingScreen] = useState(() => {
+    try {
+      return Boolean(
+        localStorage.getItem('showflix_spreadsheet_id') ||
+        localStorage.getItem('bingebox_spreadsheet_id')
+      );
+    } catch {
+      return false;
+    }
+  });
 
   // Persistent loaded shows tracking (across unmounts, tab refocuses, and auth updates)
   const hasEverLoadedShowsRef = useRef<boolean>(
@@ -3642,20 +3652,152 @@ export default function App() {
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between">
+                      <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between gap-2">
                         <span className="text-[11px] font-medium text-emerald-400">
                           {item.status}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => handleOpenDetails(item)}
-                          className="text-xs font-semibold text-zinc-300 hover:text-white flex items-center gap-1 cursor-pointer hover:underline"
-                        >
-                          Details &rarr;
-                        </button>
+                        <div className="flex items-center gap-3">
+                          {(() => {
+                            const reviewMap: Record<string, string> = {
+                              'Stranger Things': '/reviews/stranger-things-5-anticipation-review.html',
+                              'Severance': '/reviews/severance-season-2-analysis.html',
+                              'The Bear': '/reviews/the-bear-season-3-breakdown.html',
+                              'Dune: Part Two': '/reviews/dune-part-two-cinematic-review.html',
+                              'The Last of Us': '/reviews/the-last-of-us-season-2-expectations.html',
+                              'Fallout': '/reviews/fallout-season-1-adaptation-review.html',
+                              'Shōgun': '/reviews/shogun-masterpiece-review.html',
+                              'Arcane': '/reviews/arcane-act-breakdown.html',
+                            };
+                            const reviewUrl = reviewMap[item.title];
+                            return reviewUrl ? (
+                              <a
+                                href={reviewUrl}
+                                className="text-xs font-semibold text-red-400 hover:text-red-300 hover:underline no-underline"
+                              >
+                                Review
+                              </a>
+                            ) : null;
+                          })()}
+                          <button
+                            type="button"
+                            onClick={() => handleOpenDetails(item)}
+                            className="text-xs font-semibold text-zinc-300 hover:text-white flex items-center gap-1 cursor-pointer hover:underline"
+                          >
+                            Details &rarr;
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 1B. ShowFlix Critical Reviews & Film Criticism Hub */}
+            <div className="space-y-6 pt-4 border-t border-zinc-800/60">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="space-y-1">
+                  <span className="text-xs font-bold text-red-500 uppercase tracking-wider flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    ShowFlix Critical Desk • 8 Long-Form Reviews
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                    In-Depth Series &amp; Film Reviews
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
+                    Original critical analysis, screenplay breakdowns, and 5-star editorial verdicts across major streaming releases.
+                  </p>
+                </div>
+                <a
+                  href="/reviews/"
+                  className="inline-flex items-center gap-1.5 text-xs text-white font-bold bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition-all no-underline self-start sm:self-auto shadow"
+                >
+                  Browse All Critical Reviews &rarr;
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  {
+                    href: '/reviews/severance-season-2-analysis.html',
+                    platform: 'Apple TV+',
+                    rating: '5.0 / 5',
+                    title: 'Severance Season 2 Review',
+                    desc: 'Lumon corporate horror, identity partitioning, and Macrodata mysteries analyzed.',
+                  },
+                  {
+                    href: '/reviews/shogun-masterpiece-review.html',
+                    platform: 'FX / Disney+',
+                    rating: '5.0 / 5',
+                    title: 'Shōgun Masterpiece Analysis',
+                    desc: 'How Hiroyuki Sanada and Anna Sawai delivered modern prestige television’s finest epic.',
+                  },
+                  {
+                    href: '/reviews/fallout-season-1-adaptation-review.html',
+                    platform: 'Prime Video',
+                    rating: '4.8 / 5',
+                    title: 'Fallout Season 1 Review',
+                    desc: 'Retro-futuristic wasteland worldbuilding, Vault-Tec satire, and Walton Goggins’ Ghoul.',
+                  },
+                  {
+                    href: '/reviews/the-bear-season-3-breakdown.html',
+                    platform: 'FX / Disney+',
+                    rating: '4.8 / 5',
+                    title: 'The Bear Season 3 Breakdown',
+                    desc: 'Culminating culinary grief, impressionistic montage pacing, and Michelin ambition.',
+                  },
+                  {
+                    href: '/reviews/arcane-act-breakdown.html',
+                    platform: 'Netflix',
+                    rating: '5.0 / 5',
+                    title: 'Arcane Critical Review',
+                    desc: 'Fortiche’s 2.5D painterly revolution and the tragic divergence of Vi and Jinx.',
+                  },
+                  {
+                    href: '/reviews/dune-part-two-cinematic-review.html',
+                    platform: 'Max / WB',
+                    rating: '5.0 / 5',
+                    title: 'Dune: Part Two Cinematic Review',
+                    desc: 'Denis Villeneuve’s anti-messianic sci-fi triumph and infrared Giedi Prime spectacle.',
+                  },
+                  {
+                    href: '/reviews/stranger-things-5-anticipation-review.html',
+                    platform: 'Netflix',
+                    rating: '4.9 / 5',
+                    title: 'Stranger Things Finale Analysis',
+                    desc: 'Hawkins quarantine stakes, Vecna’s Upside Down origins, and the 80s saga’s culmination.',
+                  },
+                  {
+                    href: '/reviews/the-last-of-us-season-2-expectations.html',
+                    platform: 'HBO / Max',
+                    rating: '4.9 / 5',
+                    title: 'The Last of Us Season 2 Preview',
+                    desc: 'Moral ambiguity, Jackson to Seattle, and the brutal cost of unforgiven vengeance.',
+                  },
+                ].map((rev) => (
+                  <a
+                    key={rev.href}
+                    href={rev.href}
+                    className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 hover:border-red-600/50 transition-all group flex flex-col justify-between no-underline"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 uppercase tracking-wider">
+                          {rev.platform}
+                        </span>
+                        <span className="text-amber-400">★ {rev.rating}</span>
+                      </div>
+                      <h4 className="text-sm font-bold text-white group-hover:text-red-400 transition-colors">
+                        {rev.title}
+                      </h4>
+                      <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
+                        {rev.desc}
+                      </p>
+                    </div>
+                    <span className="text-[11px] text-red-400 font-bold mt-3 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read Review &rarr;
+                    </span>
+                  </a>
                 ))}
               </div>
             </div>
@@ -5187,6 +5329,13 @@ export default function App() {
             </a>
             <span>•</span>
             <a
+              href="/reviews/"
+              className="hover:text-zinc-400 transition-colors"
+            >
+              Reviews &amp; Analysis
+            </a>
+            <span>•</span>
+            <a
               href="/guides/tv-series-tracking-guide.html"
               className="hover:text-zinc-400 transition-colors"
             >
@@ -5198,6 +5347,13 @@ export default function App() {
               className="hover:text-zinc-400 transition-colors"
             >
               About
+            </a>
+            <span>•</span>
+            <a
+              href="/contact.html"
+              className="hover:text-zinc-400 transition-colors"
+            >
+              Contact
             </a>
             <span>•</span>
             <a
@@ -5355,6 +5511,9 @@ export default function App() {
           minDurationMs={1200}
         />
       )}
+
+      {/* UK/EU GDPR Cookie & Advertising Consent */}
+      <CookieConsentBanner />
     </div>
   );
 }
