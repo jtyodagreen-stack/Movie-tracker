@@ -5336,7 +5336,7 @@ export default function App() {
             </a>
             <span>•</span>
             <a
-              href="/guides/tv-series-tracking-guide.html"
+              href="/guides/"
               className="hover:text-zinc-400 transition-colors"
             >
               Guides &amp; Articles

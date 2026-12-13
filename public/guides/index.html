@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Guides &amp; Streaming Analysis — ShowFlix</title>
+  <meta name="description" content="Explore ShowFlix's in-depth editorial guides on TV series episode tracking, streaming platform bitrate comparisons, release radars, watchlist organization, and open spreadsheet data ownership.">
+  <link rel="canonical" href="https://show-flix.co.uk/guides/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23E50914'/><text x='50%' y='68%' font-size='60' font-weight='900' fill='white' font-family='sans-serif' text-anchor='middle'>N</text></svg>">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Editorial Guides &amp; Streaming Analysis — ShowFlix">
+  <meta property="og:description" content="Independent streaming advice, episode tracking strategies, release calendars, and open spreadsheet architecture guides.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://show-flix.co.uk/guides/">
+
+  <!-- Google AdSense Verification & Official Script -->
+  <meta name="google-adsense-account" content="ca-pub-5087450059107666">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5087450059107666" crossorigin="anonymous"></script>
+
+  <!-- Schema.org CollectionPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "ShowFlix Editorial Guides & Industry Analysis",
+    "description": "In-depth guides on TV series tracking, streaming service comparisons, watchlist organization, and viewing psychology.",
+    "url": "https://show-flix.co.uk/guides/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ShowFlix",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://show-flix.co.uk/icon-512.png"
+      }
+    }
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #141414;
+      color: #E4E4E7;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: rgba(20, 20, 20, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background-color: #E50914;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(229, 9, 20, 0.4);
+    }
+    .logo-text {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .logo-text span { color: #E50914; }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .header-nav a {
+      color: #A1A1AA;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .header-nav a:hover, .header-nav a.active { color: #FFFFFF; }
+    .header-nav a.active { border-bottom: 2px solid #E50914; padding-bottom: 2px; }
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 3.5rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(245, 158, 11, 0.15);
+      color: #F59E0B;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: 2.75rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-p {
+      font-size: 1.15rem;
+      color: #A1A1AA;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.75rem;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+    }
+    .card {
+      background: #1C1C1E;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .card-header {
+      padding: 1.5rem 1.5rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #D4D4D8;
+    }
+    .card-readtime {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #71717A;
+    }
+    .card-body {
+      padding: 0.75rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+    }
+    .card:hover .card-title {
+      color: #F59E0B;
+    }
+    .card-snippet {
+      font-size: 0.925rem;
+      color: #A1A1AA;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.8rem;
+      color: #71717A;
+    }
+    .read-more {
+      color: #F59E0B;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .reviews-banner {
+      margin-top: 4.5rem;
+      background: linear-gradient(135deg, rgba(229, 9, 20, 0.12), rgba(20, 20, 20, 0.9));
+      border: 1px solid rgba(229, 9, 20, 0.28);
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .reviews-banner h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 0.5rem;
+    }
+    .reviews-banner p {
+      color: #A1A1AA;
+      max-width: 620px;
+      margin: 0 auto 1.5rem;
+      font-size: 0.95rem;
+    }
+    .banner-cta {
+      display: inline-block;
+      background: #E50914;
+      color: #FFFFFF;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .banner-cta:hover {
+      background: #B80710;
+      transform: translateY(-2px);
+    }
+    footer {
+      background-color: #0A0A0A;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: #71717A;
+      font-size: 0.875rem;
+      margin-top: auto;
+    }
+    footer a { color: #A1A1AA; text-decoration: none; margin: 0 0.5rem; }
+    footer a:hover { color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo-container">
+        <div class="logo-badge">N</div>
+        <div class="logo-text">SHOW<span>FLIX</span></div>
+      </a>
+      <nav class="header-nav">
+        <a href="/">Home</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/welcome.html">Welcome</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="hero-badge">ShowFlix Editorial Hub</span>
+      <h1>Streaming Guides &amp; Media Tracking Strategy</h1>
+      <p class="hero-p">
+        Practical, independent guides on organizing your entertainment backlog, optimizing streaming subscriptions, understanding viewing psychology, and owning your watch history forever.
+      </p>
+      <div style="margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.75rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); padding: 0.4rem 1.1rem; border-radius: 9999px; font-size: 0.8rem; color: #A1A1AA; flex-wrap: wrap; justify-content: center;">
+        <span style="color: #22C55E; font-size: 0.9rem;">●</span>
+        <span style="color: #E4E4E7; font-weight: 600;">Active Editorial Curation</span>
+        <span>•</span>
+        <span>Updated December 2026</span>
+        <span>•</span>
+        <span>6 Comprehensive Guides</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Guide 1: TV Series Tracking -->
+      <a href="/guides/tv-series-tracking-guide.html" class="card">
+        <div class="card-header">
+          <span class="card-tag" style="background: rgba(229, 9, 20, 0.15); color: #EF4444;">Tracking Guide</span>
+          <span class="card-readtime">8 Min Read</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">The Ultimate TV Series &amp; Episode Tracking Guide</h2>
+          <p class="card-snippet">Master split-season schedules, prevent mid-season hiatus confusion, track episodic completion mathematically, and sync across devices effortlessly.</p>
+          <div class="card-footer">
+            <span>Updated December 2026</span>
+            <span class="read-more">Read Guide &rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Guide 2: Streaming Platforms Comparison -->
+      <a href="/guides/streaming-guide-2025.html" class="card">
+        <div class="card-header">
+          <span class="card-tag" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B;">Platform Analysis</span>
+          <span class="card-readtime">9 Min Read</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Streaming Platforms Compared: Netflix, Apple TV+, Max &amp; More</h2>
+          <p class="card-snippet">Compare 4K HDR streaming bitrates, prestige original programming consistency, ad-tier trade-offs, and rotation strategies to cut subscription waste.</p>
+          <div class="card-footer">
+            <span>Updated December 2026</span>
+            <span class="read-more">Read Analysis &rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Guide 3: Release Radar -->
+      <a href="/guides/upcoming-releases-radar.html" class="card">
+        <div class="card-header">
+          <span class="card-tag" style="background: rgba(16, 185, 129, 0.15); color: #34D399;">Release Radar</span>
+          <span class="card-readtime">7 Min Read</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">ShowFlix Release Radar: Most Anticipated TV &amp; Film Premieres</h2>
+          <p class="card-snippet">Curated release calendars, theatrical windows, and countdown tracking workflows for flagship returning television and major cinema blockbusters.</p>
+          <div class="card-footer">
+            <span>Updated December 2026</span>
+            <span class="read-more">View Calendar &rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Guide 4: Watchlist Organization -->
+      <a href="/guides/watchlist-organization.html" class="card">
+        <div class="card-header">
+          <span class="card-tag" style="background: rgba(6, 182, 212, 0.15); color: #22D3EE;">Curation Strategy</span>
+          <span class="card-readtime">7 Min Read</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">How to Build the Perfect Watchlist &amp; Beat Decision Fatigue</h2>
+          <p class="card-snippet">Eliminate endless homepage scrolling with our 3-tier backlog framework, household profile separation, and intentional personal cinema curation.</p>
+          <div class="card-footer">
+            <span>Updated December 2026</span>
+            <span class="read-more">Read Strategy &rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Guide 5: Open Spreadsheet Architecture -->
+      <a href="/guides/offline-media-tracking-guide.html" class="card">
+        <div class="card-header">
+          <span class="card-tag" style="background: rgba(236, 72, 153, 0.15); color: #F472B6;">Data Ownership</span>
+          <span class="card-readtime">8 Min Read</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Data Ownership vs Cloud Lock-In: Open Spreadsheets Compared</h2>
+          <p class="card-snippet">Why portable Google Sheets databases outlast closed tracking startups and preserve decades of personal viewing history and custom notes.</p>
+          <div class="card-footer">
+            <span>Updated December 2026</span>
+            <span class="read-more">Read Architecture &rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Guide 6: Binge-Watching Psychology -->
+      <a href="/guides/binge-watching-psychology-guide.html" class="card">
+        <div class="card-header">
+          <span class="card-tag" style="background: rgba(139, 92, 246, 0.15); color: #A78BFA;">Viewing Psychology</span>
+          <span class="card-readtime">8 Min Read</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">The Psychology of Binge-Watching &amp; Intentional Pacing</h2>
+          <p class="card-snippet">Understand how autoplay dopamine loops trigger narrative amnesia, and how deliberate episode pacing restores long-term enjoyment.</p>
+          <div class="card-footer">
+            <span>Updated December 2026</span>
+            <span class="read-more">Read Psychology &rarr;</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Companion Critical Reviews Banner -->
+    <div class="reviews-banner">
+      <h3>Looking for Film &amp; Series Criticism?</h3>
+      <p>Read our 8 long-form critical reviews and narrative breakdowns covering Severance, Shōgun, Fallout, The Bear, Arcane, Dune: Part Two, and more.</p>
+      <a href="/reviews/" class="banner-cta">Browse Critical Reviews &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>ShowFlix — Track movies, series, watchlists, and release countdowns with Google Sheets sync.</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="/">Home</a> •
+      <a href="/reviews/">Reviews &amp; Analysis</a> •
+      <a href="/guides/">Guides &amp; Articles</a> •
+      <a href="/welcome.html">Welcome</a> •
+      <a href="/about.html">About</a> •
+      <a href="/contact.html">Contact</a> •
+      <a href="/privacy.html">Privacy Policy</a> •
+      <a href="/terms.html">Terms</a>
+    </p>
+    <p style="margin-top: 0.75rem; color: #52525B; font-size: 0.75rem;">
+      &copy; 2026 ShowFlix. All rights reserved.
+    </p>
+  </footer>
+</body>
+</html>

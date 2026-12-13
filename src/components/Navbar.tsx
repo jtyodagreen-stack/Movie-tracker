@@ -784,13 +784,16 @@ export default function Navbar({
             {/* Guides Dropdown Menu */}
             <div className="relative group">
               <a
-                href="/guides/tv-series-tracking-guide.html"
+                href="/guides/"
                 className="px-3 py-1.5 rounded-md transition-colors flex items-center gap-1 text-zinc-400 hover:text-white no-underline cursor-pointer"
               >
                 <span>Guides</span>
                 <ChevronDown className="w-3 h-3 opacity-60 group-hover:rotate-180 transition-transform" />
               </a>
               <div className="hidden group-hover:block absolute left-0 mt-1 w-64 bg-[#181818] border border-zinc-700 rounded-lg shadow-2xl py-2 text-xs z-50">
+                <a href="/guides/" className="block px-3 py-2 text-amber-400 font-semibold hover:text-amber-300 hover:bg-zinc-800 no-underline border-b border-zinc-800">
+                  📚 All Editorial Guides Hub
+                </a>
                 <a href="/guides/tv-series-tracking-guide.html" className="block px-3 py-2 text-zinc-300 hover:text-white hover:bg-zinc-800 no-underline">
                   📺 TV Series Tracking Guide
                 </a>
